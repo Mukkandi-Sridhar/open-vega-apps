@@ -1,0 +1,13 @@
+.DS_Store
+node_modules/
+*.log
+
+# Downloaded by sender/get-cert.sh, never commit
+sender/certs/
+
+# Vega build output (contains local paths)
+player/build/
+player/dist/
+player/generated/
+player/buildinfo.json
+*.vpkg
