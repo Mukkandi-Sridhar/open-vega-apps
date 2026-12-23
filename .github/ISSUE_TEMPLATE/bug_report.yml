@@ -2,6 +2,13 @@ name: Bug report
 description: Something doesn't work
 labels: [bug]
 body:
+  - type: dropdown
+    id: app
+    attributes:
+      label: Which part?
+      options: [Open Player, Open Browser, Volume Doctor, Send to TV server, Documentation]
+    validations:
+      required: true
   - type: textarea
     id: what
     attributes:
@@ -24,6 +31,6 @@ body:
   - type: textarea
     id: log
     attributes:
-      label: Server output
+      label: Log or server output
       description: Remove file names or addresses you don't want to share.
       render: text

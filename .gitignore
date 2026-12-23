@@ -2,12 +2,12 @@
 node_modules/
 *.log
 
-# Downloaded by sender/get-cert.sh, never commit
-sender/certs/
+# Downloaded by server/get-cert.sh, never commit
+server/certs/
 
 # Vega build output (contains local paths)
-player/build/
-player/dist/
-player/generated/
-player/buildinfo.json
+apps/*/build/
+apps/*/dist/
+apps/*/generated/
+apps/*/buildinfo.json
 *.vpkg

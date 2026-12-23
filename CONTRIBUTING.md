@@ -4,39 +4,40 @@ Thanks for helping. Bug reports, device test results, documentation fixes and co
 
 ## Good ways to help
 
-- Try it on another Vega OS device and tell us what happened
-- Test the server on Windows or Linux
-- Add a photo or screenshot of the TV app
-- Fix something from [Known limits](README.md#known-limits)
+- Try an app on another Vega OS device and tell us what happened
+- Build an app on Linux and correct the guide where it falls short
+- Add a photo or screenshot of an app on a TV
+- Add an app or guide of your own
 
 ## Working on the code
 
-The server needs only Node.js 20 or newer, plus ffmpeg:
+Tests run without a TV or the Vega SDK. The server:
 
 ```bash
-node sender/server.js
-node --test sender/test/server.test.js
+node --test server/test/server.test.js
 ```
 
-The TV app's checks run without a TV or the Vega SDK:
+An app, for example the player:
 
 ```bash
-cd player
+cd apps/player
 npm ci
 npx tsc --noEmit
 npm test
 npx eslint src test --ext .ts,.tsx --quiet
 ```
 
-You need the Vega SDK only to build and install the app.
+You need the Vega SDK only to build and install.
 
 ## Pull requests
 
-1. For a large change, open an issue first so we can agree on the approach.
+1. For a large change or a new app, open an issue first so we can agree on the approach.
 2. Keep each pull request to one topic.
 3. Add a test when you fix a bug or add behaviour.
 4. Say which device you tested on, or that you couldn't test on one.
 
-Please keep the server free of npm packages. Never commit certificates, videos or your own network addresses.
+Please keep the server free of npm packages. Never commit certificates, videos, personal pictures or your own network addresses. We don't accept apps that stream content without the right to do so.
 
-[Techniques](docs/TECHNIQUES.md) explains why things are built the way they are.
+## Writing guides
+
+Say what you ran and what you saw. If something is a guess, call it one.

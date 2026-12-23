@@ -1,10 +1,28 @@
-title: SridharTV
-description: Send videos from your phone to a Fire TV Stick over Wi-Fi. An open-source media server and video player for Vega OS.
+title: Open Vega Apps
+description: Open-source apps and practical guides for building on Vega OS, the Linux-based system on newer Fire TV devices.
 url: https://mukkandi-sridhar.github.io
-baseurl: /SridharTV
-theme: jekyll-theme-cayman
+baseurl: /open-vega-apps
+remote_theme: just-the-docs/just-the-docs@v0.10.1
 lang: en
+logo: /assets/logo-wide.svg
+favicon_ico: /assets/logo.svg
 plugins:
+  - jekyll-remote-theme
   - jekyll-seo-tag
   - jekyll-sitemap
   - jekyll-relative-links
+search_enabled: true
+enable_copy_code_button: true
+heading_anchors: true
+aux_links:
+  GitHub: https://github.com/Mukkandi-Sridhar/open-vega-apps
+  Download: https://github.com/Mukkandi-Sridhar/open-vega-apps/releases
+gh_edit_link: true
+gh_edit_link_text: Edit this page on GitHub
+gh_edit_repository: https://github.com/Mukkandi-Sridhar/open-vega-apps
+gh_edit_branch: main
+gh_edit_source: docs
+gh_edit_view_mode: edit
+footer_content: >-
+  An independent community project, released under the MIT license.
+  Not affiliated with or endorsed by Amazon. Fire TV, Alexa and Vega are trademarks of Amazon.com, Inc. or its affiliates.
