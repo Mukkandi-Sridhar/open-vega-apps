@@ -1,13 +1,33 @@
+<div align="center">
+
+<img src="player/assets/image/icon.png" width="96" alt="SridharTV app icon">
+
 # SridharTV
 
-Send videos from your phone to a Fire TV Stick, and play them with a full-featured player. Built for the newer **Vega OS** sticks, which can't run Android apps.
+**Send videos from your phone to a Fire TV Stick over Wi-Fi, and play them with louder sound, subtitles and resume.**
+
+An open-source media server and video player for Fire TV devices running **Vega OS**.
+
+[![CI](https://github.com/Mukkandi-Sridhar/SridharTV/actions/workflows/ci.yml/badge.svg)](https://github.com/Mukkandi-Sridhar/SridharTV/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/Mukkandi-Sridhar/SridharTV?include_prereleases)](https://github.com/Mukkandi-Sridhar/SridharTV/releases)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
+[Website](https://mukkandi-sridhar.github.io/SridharTV/) · [Set up](#set-up) · [FAQ](#faq) · [Techniques](docs/TECHNIQUES.md) · [Contributing](CONTRIBUTING.md)
+
+<img src="docs/images/phone-page.png" width="320" alt="Send to TV page on a phone, with a file picker, volume boost choices and a list of videos on the TV">
+
+</div>
+
+## What it does
+
+Newer Fire TV Sticks run Vega OS, which can't install Android apps. SridharTV gives them a way to play your own video files:
 
 ```
 Phone ──upload──►  Sridhar Send  ──stream over Wi-Fi──►  Sridhar Player
  (browser)         (your computer)                       (Fire TV Stick)
 ```
 
-Nothing is copied to the stick, so a movie bigger than its free space still plays.
+Videos stream from your computer, so a movie bigger than the stick's free space still plays.
 
 | Folder | What it is |
 |---|---|
@@ -36,11 +56,15 @@ Nothing is copied to the stick, so a movie bigger than its free space still play
 - A computer on the same Wi-Fi. Developed on macOS; the server is plain Node.js, but other systems are untested.
 - [Node.js](https://nodejs.org) 20 or newer
 - [ffmpeg](https://ffmpeg.org) (`brew install ffmpeg`)
-- The [Vega SDK](https://developer.amazon.com/docs/vega/2.0/install-vega-sdk.html), to build the TV app
+- The [Vega SDK](https://developer.amazon.com/docs/vega/2.0/install-vega-sdk.html), to install the TV app
 
 ## Set up
 
 ### 1. Start the server
+
+```bash
+git clone https://github.com/Mukkandi-Sridhar/SridharTV.git
+```
 
 On a Mac, double-click **`Start Sridhar Send.command`**. It downloads the https certificate the first time, keeps the Mac awake, and prints the address to use.
 
@@ -54,7 +78,18 @@ node server.js
 
 ### 2. Install the TV app
 
-Clone into a folder with **no spaces in its path**, or the Vega build fails. Connect the stick by USB, then:
+Download the package from [Releases](https://github.com/Mukkandi-Sridhar/SridharTV/releases) and connect the stick to your computer by USB. Then:
+
+```bash
+vega device install-app --packagePath sridharplayer_armv7.vpkg
+```
+
+The Fire TV Stick 4K Select uses `armv7`. For a 64-bit device, use `aarch64`.
+
+<details>
+<summary>Or build it yourself</summary>
+
+Clone into a folder with **no spaces in its path**, or the Vega build fails.
 
 ```bash
 cd player
@@ -63,7 +98,7 @@ npm run build:release
 vega device install-app --packagePath build/armv7-release/sridharplayer_armv7.vpkg
 ```
 
-Use the `aarch64` package instead if your device is 64-bit.
+</details>
 
 ### 3. Watch
 
@@ -82,6 +117,8 @@ Set these as environment variables when starting the server.
 | `MEDIA_DIR` | `~/Movies/SridharTV` | Where videos are kept |
 
 ## How it works
+
+For the full story, including what didn't work, read **[Techniques](docs/TECHNIQUES.md)**.
 
 **Why https?** Vega's video player refuses plain `http://` addresses. A home computer can't normally get a trusted certificate, so the server uses the public one from [local-ip.sh](https://local-ip.sh): `10-0-0-5.local-ip.sh` resolves to `10.0.0.5`, so video stays on your own network.
 
@@ -102,6 +139,29 @@ Use this only on a home network you trust.
 - Converted originals stay in `MEDIA_DIR/.sridhar/originals`. Delete them when you need the space.
 - The computer must stay on and awake while you watch.
 
+## FAQ
+
+**Can I install Android APKs on a Vega OS Fire TV Stick?**
+No. Vega OS isn't based on Android. Apps have to be built for Vega, as this one is.
+
+**Does the movie get copied to the Fire TV Stick?**
+No. It streams from your computer, which must stay on and on the same Wi-Fi.
+
+**Do I need an app on my phone?**
+No. Open the server's address in your phone's browser and choose your videos.
+
+**Can it play MKV files?**
+Yes. The server repackages them as MP4 first. H.264 and HEVC video keeps its original quality.
+
+**How can I make Fire TV volume louder?**
+Choose 150%, 200% or 300% when you send a video, or while watching. The louder copy is made on your computer, so sound stays in sync.
+
+**Does it work on older, Android-based Fire TV Sticks?**
+No. The TV app is only for Vega OS.
+
+**Why does the video stay on "Loading"?**
+Check that the server printed `https for the TV player: on`. If not, run `sender/get-cert.sh` and restart it.
+
 ## Development
 
 ```bash
@@ -109,8 +169,8 @@ node --test sender/test/server.test.js   # server
 cd player && npx tsc --noEmit && npm test   # TV app
 ```
 
-Issues and pull requests are welcome.
+Issues and pull requests are welcome. Start with [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 
-[MIT](LICENSE). Only send and play videos you have the right to use. This project is not affiliated with Amazon.
+[MIT](LICENSE). Only send and play videos you have the right to use. This project is not affiliated with Amazon. Fire TV and Vega are trademarks of Amazon.com, Inc. or its affiliates.

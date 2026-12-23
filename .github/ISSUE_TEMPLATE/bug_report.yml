@@ -1,0 +1,29 @@
+name: Bug report
+description: Something doesn't work
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: Include what you expected, and the steps to make it happen again.
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Fire TV device
+      placeholder: Fire TV Stick 4K Select
+    validations:
+      required: true
+  - type: input
+    id: computer
+    attributes:
+      label: Computer and Node.js version
+      placeholder: macOS, Node.js 22
+  - type: textarea
+    id: log
+    attributes:
+      label: Server output
+      description: Remove file names or addresses you don't want to share.
+      render: text

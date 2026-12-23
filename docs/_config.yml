@@ -1,0 +1,10 @@
+title: SridharTV
+description: Send videos from your phone to a Fire TV Stick over Wi-Fi. An open-source media server and video player for Vega OS.
+url: https://mukkandi-sridhar.github.io
+baseurl: /SridharTV
+theme: jekyll-theme-cayman
+lang: en
+plugins:
+  - jekyll-seo-tag
+  - jekyll-sitemap
+  - jekyll-relative-links
