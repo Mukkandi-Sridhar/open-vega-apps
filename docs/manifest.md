@@ -54,6 +54,6 @@ id = "com.amazon.media.server"
 ```
 
 {: .warning }
-Being listed in the manifest doesn't guarantee access. Our volume app requested `com.amazon.audio.control`, and the stick still refused to let it read the system volume.
+Being listed in the manifest doesn't guarantee access. Our volume app requested `com.amazon.audio.control`, and the stick still refused to let it read the system volume. Some calls also need a `[[needs.privilege]]` entry, and some are reserved for system apps.
 
 Next: [Handle the remote](remote-control.md)

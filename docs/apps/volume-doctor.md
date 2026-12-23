@@ -11,6 +11,9 @@ A small test app that asks Vega OS for the system volume, tries to change it, an
 
 **On our Fire TV Stick 4K Select, the system refused with "No Permission".** It is here as a diagnostic and a compact example, not as a way to make your TV louder. For that, see [Work with audio](../audio.md).
 
+{: .note }
+The SDK's linter asks for the `com.amazon.audio.privilege.settings.control` privilege, which this app doesn't declare, so `eslint` reports it as an error. Amazon's documentation says these calls are restricted to system apps, so we expect a refusal either way, but we haven't tested it. If you do, please tell us.
+
 ## Install
 
 ```bash

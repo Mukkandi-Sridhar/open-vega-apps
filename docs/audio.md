@@ -11,7 +11,7 @@ description: What a Vega OS app can and cannot do with volume, and how to boost 
 | Goal | Result |
 |---|---|
 | Change your own player's volume, up to 100% | Works |
-| Read or set the system volume | Refused on our stick with "No Permission". Amazon's SDK documentation reserves it for system apps. |
+| Read or set the system volume | Refused on our stick with "No Permission". Amazon's SDK documentation reserves it for system apps. We didn't try declaring the `com.amazon.audio.privilege.settings.control` privilege it names. |
 | Make another app louder | We found no way to do this |
 | Go above 100% in your own app | Works, with a trade-off described below |
 
